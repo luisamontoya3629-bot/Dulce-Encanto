@@ -1,125 +1,79 @@
-// metodos de array
-// el carrito es un array de objetos
-const carrito =[
-{nombre:"laptop", precio: 5000, marca: "lenovo"},
-{nombre:"deskyop", precio: 7000, marca: "HP"},
-{nombre:"todo en uno", precio: 15000, marca: "Samsung"},
-{nombre:"smarfwatch", precio: 5000, marca: "Redmi"},
-{nombre:"tablet", precio: 5000, marca: "lenovo"},
-{nombre:"tablet", precio: 5000, marca: "lenovo"},
+let carrito = [];
+// Función para actualizar la visualización del carrito
+function actualizarCarrito() {
+  const contenedor = document.getElementById('carrito-contenedor');
+  const totalSpan = document.getElementById('carrito-total');
+  contenedor.innerHTML = '';
+  if (carrito.length === 0) {
+    contenedor.innerHTML = '<p>El carrito está vacío.</p>';
+    totalSpan.textContent = '0';
+    return;
+  }
+  carrito.forEach(producto => {
+    const div = document.createElement('div');
+    div.classList.add('d-flex', 'justify-content-between', 'align-items-center', 'mb-2', 'border', 'p-2', 'rounded');
+    div.innerHTML = `
+      <div>
+        <strong>${producto.nombre}</strong> <br>
+        Precio: $${producto.precio} x 
+        <input type="number" min="1" value="${producto.cantidad}" style="width: 60px;" data-id="${producto.id}" class="cantidad-input">
+      </div>
+      <div>
+        <span>$${producto.precio * producto.cantidad}</span>
+        <button class="btn btn-danger btn-sm ms-3 eliminar-btn" data-id="${producto.id}">Eliminar</button>
+      </div>
+    `;
+    contenedor.appendChild(div);
+  });
+  const total = carrito.reduce((acc, prod) => acc + prod.precio * prod.cantidad, 0);
 
-]
-
-
-for (let i = 0; i < 10; i++){
-    console.log(`imprimiendo la variable ${i}`)
+  totalSpan.textContent = total;
 
 }
 
-carrito.forEach((producto) => {
-    console.log(`lista de productos ${JSON.stringify(producto)}`); // el metedo stringy convierte a json 
-    // json significa objeto de notacion javascrit
-    //un json es un formato de trasferencia de datos
 
-})
-
-const resultado = carrito.filter(producto=>producto.precio >5000)
-console-log(resultado);
-
-const result = carrito.map(()=>{
-    producto-precio -(producto.precio * 0.10);
-
-});
-console.log(result);
-
-const total = carrito.reduce((total,producto) => {
-    return total = total + producto.precio,0;
-});
- console.log(total);
-
- const personas = [
- {nombre: "luisa", edad :18},
- {nombre: "cristiano", edad :18},
- {nombre: "luis", edad :18},
- {nombre: "sara", edad :18},
- 
- ]
-
- const mayores = personas.every((personas) => personas.edad ==18);
- console.log(mayores);
-
- const index = personas.findIndex((persona)=> personas.nombre =="cristiano");
- console.log(index);
-
- // los callbacks
- // es una funcion que  recibe como parametro otras funcion
+//el fetch 
+//es tambien una promesa
+//es una api nativa de javascript para consumir apis
 
 
- const getNombre = ()=>{
-    const nombre = prompt("ingresar tu nombre: ");
- }
+const url = 'https://jsonplaceholder.typicode.com/posts';
 
- const estudiantes = [" mateo", "Dilan","evenlin"];
+const getData = ()=>{
+   fetch(url)
+   .then(Response=>Response.json())
+   .then(result=>console.log(result))
+   
+   .catch(error=>console.error(error))
 
-  const nombre = prompt("ingresa tu nombre: ")
- const agregarAlumno = (luisa, saludo)=>{
-    estudiantes.push(nombre)
-    saludo(nombre);
+}
 
+getData();
 
- }
- 
+// las funciones asincronas que hemos visto son:
+//las promesas emtre este el fetch
+//los temporizadores como el settimeout, setinterval y ahora vamos a ver la asinc-await
+//async significa asincrono y lleva siempre el await que significa esperar
+async function getData(params) {
+    const Response = await fetch(url);
+    const result = Response.json();
+    console.log(result);
 
- const saludo = (nombre)=>{
-    console.log(`Bienvenido ${nombre} a la clase de javascript`);
+    
+}
 
- }
- 
- //temporizadores en javascript, tembien son funciones asenticronas
- //setTimeout ejecuta un codigo cuando cuando se acaba un tiempo
+(async ()=>{
+    try{
+        const Response = await fetch('https://jsonplaceholder.typicode.com/posts');
+      
+        }
+        const result = await Response.json();
+        console.log(result);
+    } catch (error){
+        new error("no se puedo hacer la peticion"+ error);
+    }
 
- setTimeout( ( )=>{
-    console.log(`me ejecuto despues de terminado tiempo`);
- 
-
- },2000)
- setInterval( ()=>{
-    console.log(`me ejecuto cada cierto tiempo`);
-
- })
-
- crearInterval(intervalo);
-
- //promesas
- //las promesas son funciones asincronas
- //codigos de estados
- //100 informativos
- //200 satictorios
- //300 radio
-
- const paises = ["colombia", "españa","usa","mexico"];
-
- const promesa = (()=>{
-    return new Promise((resolve,reject)=>{
-        const encontrado = paises.find(pais=> pais=== "Colombia");
-        setTimeout( ()=>{
-            if(encontrado){
-                resolve(`se encontro el pais ${encontrado}`)
-
-            }else{
-                reject("no se pudo encontra el pais");
-            }
-        },5000)
-    })
- })
-
-
-
-promesa().then(result=>console.log(result))
-    .catch(error=>console.error(error));
-
-
-
+})();
 
 
 
